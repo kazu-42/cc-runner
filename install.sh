@@ -16,12 +16,23 @@ error() { echo -e "${RED}[ERROR]${NC} $1"; exit 1; }
 
 # Determine install directory
 INSTALL_DIR="${INSTALL_DIR:-$HOME/.cc-runner}"
-SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+REPO_URL="https://github.com/kazu-42/cc-runner.git"
+TEMP_DIR=$(mktemp -d)
+
+# Cleanup on exit
+cleanup() {
+    rm -rf "$TEMP_DIR"
+}
+trap cleanup EXIT
 
 info "Installing CC-Runner to $INSTALL_DIR"
 
 # Check dependencies
 info "Checking dependencies..."
+
+if ! command -v git &> /dev/null; then
+    error "Git is required but not found"
+fi
 
 if ! command -v claude &> /dev/null; then
     warn "Claude CLI not found. Please install it first:"
@@ -33,29 +44,37 @@ if ! command -v python3 &> /dev/null; then
     error "Python 3 is required but not found"
 fi
 
-# Create directories
-info "Creating directory structure..."
-mkdir -p "$INSTALL_DIR"/{bin,tasks,logs,state,contextspace}
-
-# Copy files
-info "Copying files..."
-
-# Copy scripts
-cp "$SCRIPT_DIR/bin/runner.sh" "$INSTALL_DIR/bin/"
-cp "$SCRIPT_DIR/bin/task.sh" "$INSTALL_DIR/bin/"
-chmod +x "$INSTALL_DIR/bin/runner.sh"
-chmod +x "$INSTALL_DIR/bin/task.sh"
-
-# Copy config (don't overwrite existing)
-if [[ ! -f "$INSTALL_DIR/config" ]]; then
-    cp "$SCRIPT_DIR/config.example" "$INSTALL_DIR/config"
-    info "Created default config"
+# Clone or update repository
+info "Downloading CC-Runner..."
+if [[ -d "$INSTALL_DIR/.git" ]]; then
+    info "Updating existing installation..."
+    cd "$INSTALL_DIR"
+    git pull
 else
-    warn "Config already exists, skipping"
+    info "Cloning repository..."
+    git clone "$REPO_URL" "$TEMP_DIR/cc-runner"
+
+    # Create directories
+    mkdir -p "$INSTALL_DIR"/{bin,tasks,logs,state,contextspace}
+
+    # Copy files
+    info "Installing files..."
+    cp "$TEMP_DIR/cc-runner/bin/runner.sh" "$INSTALL_DIR/bin/"
+    cp "$TEMP_DIR/cc-runner/bin/task.sh" "$INSTALL_DIR/bin/"
+    cp "$TEMP_DIR/cc-runner/com.claude-runner.plist" "$INSTALL_DIR/"
+    cp "$TEMP_DIR/cc-runner/config.example" "$INSTALL_DIR/"
+
+    chmod +x "$INSTALL_DIR/bin/runner.sh"
+    chmod +x "$INSTALL_DIR/bin/task.sh"
 fi
 
-# Copy plist template
-cp "$SCRIPT_DIR/com.claude-runner.plist" "$INSTALL_DIR/"
+# Create config if needed
+if [[ ! -f "$INSTALL_DIR/config" ]]; then
+    cp "$INSTALL_DIR/config.example" "$INSTALL_DIR/config"
+    info "Created default config"
+else
+    warn "Config already exists, keeping existing"
+fi
 
 # Create state file if needed
 if [[ ! -f "$INSTALL_DIR/state/runner-state.json" ]]; then
@@ -103,7 +122,7 @@ else
     info "Already in PATH"
 fi
 
-# Create convenience symlink
+# Create convenience symlink if possible
 if [[ ! -L "/usr/local/bin/runner" ]] && [[ -w "/usr/local/bin" ]]; then
     ln -sf "$INSTALL_DIR/bin/runner.sh" /usr/local/bin/runner 2>/dev/null || true
 fi
