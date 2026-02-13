@@ -1,0 +1,12 @@
+{
+  "name": "cc-runner",
+  "version": "1.0.0",
+  "description": "24-hour autonomous task runner for Claude Code",
+  "commands": [
+    {
+      "name": "runner",
+      "description": "Manage the autonomous task runner",
+      "arguments": "[command] [args...]"
+    }
+  ]
+}

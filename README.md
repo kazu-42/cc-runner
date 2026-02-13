@@ -44,6 +44,25 @@ git clone https://github.com/kazu-42/cc-runner.git ~/.cc-runner
 ~/.cc-runner/install.sh
 ```
 
+### As Claude Code Plugin (Use `/runner` command)
+
+Add the plugin to your Claude Code configuration:
+
+```bash
+# Clone to your plugins directory
+mkdir -p ~/.claude/plugins
+git clone https://github.com/kazu-42/cc-runner.git ~/.claude/plugins/cc-runner
+```
+
+Or add to your project's `.claude/plugins/` directory.
+
+Then use from within Claude Code:
+```
+/runner status
+/runner task create "My task" ./project
+/runner start
+```
+
 ### As macOS Service (Auto-start on boot)
 
 ```bash
