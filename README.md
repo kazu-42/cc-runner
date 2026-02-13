@@ -15,7 +15,7 @@
 
 ```bash
 # Clone and install
-git clone https://github.com/YOUR_USERNAME/cc-runner.git
+git clone https://github.com/kazu-42/cc-runner.git
 cd cc-runner
 ./install.sh
 
@@ -34,13 +34,13 @@ runner status
 ### One-line Install
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/YOUR_USERNAME/cc-runner/main/install.sh | bash
+curl -fsSL https://raw.githubusercontent.com/kazu-42/cc-runner/main/install.sh | bash
 ```
 
 ### Manual Install
 
 ```bash
-git clone https://github.com/YOUR_USERNAME/cc-runner.git ~/.cc-runner
+git clone https://github.com/kazu-42/cc-runner.git ~/.cc-runner
 ~/.cc-runner/install.sh
 ```
 
