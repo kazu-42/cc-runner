@@ -1,0 +1,18 @@
+# State files
+state/
+logs/
+
+# Tasks (user-specific)
+tasks/*.md
+
+# Keep directory structure
+!state/.gitkeep
+!logs/.gitkeep
+!tasks/.gitkeep
+!contextspace/.gitkeep
+
+# Config (user-specific)
+config
+
+# OS files
+.DS_Store

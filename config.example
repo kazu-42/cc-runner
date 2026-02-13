@@ -1,0 +1,68 @@
+# Claude Runner Configuration
+# Source this file or set these as environment variables
+
+# ==============================================================================
+# Retry & Backoff Settings
+# ==============================================================================
+
+# Maximum retry attempts per task
+export MAX_RETRIES=5
+
+# Exponential backoff base (retries: 2^1, 2^2, 2^3...)
+export BACKOFF_BASE=2
+
+# Maximum backoff in seconds
+export BACKOFF_MAX=60
+
+# ==============================================================================
+# Circuit Breaker Settings
+# ==============================================================================
+
+# Failures before circuit opens
+export CIRCUIT_BREAKER_THRESHOLD=5
+
+# Seconds to wait before retrying after circuit opens
+export CIRCUIT_BREAKER_TIMEOUT=300
+
+# ==============================================================================
+# Task Execution Settings
+# ==============================================================================
+
+# Timeout per task in seconds (10 minutes default)
+export TASK_TIMEOUT=600
+
+# Maximum total turns before pausing
+export MAX_TOTAL_TURNS=50
+
+# Number of no-change iterations before loop guard triggers
+export LOOP_NO_CHANGE_THRESHOLD=2
+
+# ==============================================================================
+# Claude Settings
+# ==============================================================================
+
+# Claude CLI command
+export CLAUDE_CMD=claude
+
+# Additional arguments for Claude CLI
+export CLAUDE_ARGS="--print --dangerously-skip-permissions"
+
+# ==============================================================================
+# Runner Settings
+# ==============================================================================
+
+# Base directory for runner
+export RUNNER_DIR="$HOME/.cc-runner"
+
+# Enable debug logging
+# export DEBUG=true
+
+# ==============================================================================
+# Notifications (Optional)
+# ==============================================================================
+
+# Discord webhook URL for notifications
+# export DISCORD_WEBHOOK_URL=""
+
+# Slack webhook URL for notifications
+# export SLACK_WEBHOOK_URL=""
